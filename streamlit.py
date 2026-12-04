@@ -12,7 +12,7 @@ st.set_page_config(
     layout="wide"
 )
 
-API_URL = "https://agriculture-3-a384.onrender.com/docs"
+API_URL = "https://agriculture-3-a384.onrender.com"
 
 st.title("🌾 Agriculture Crop Yield Prediction")
 
