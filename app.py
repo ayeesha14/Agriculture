@@ -337,3 +337,45 @@ def dataset_info():
         "target_column": TARGET,
         "features": feature_names
     }
+
+@app.get("/feature-options")
+def feature_options():
+
+    options = {}
+
+    for column in feature_names:
+
+        if column in categorical_features:
+
+            values = (
+                df[column]
+                .dropna()
+                .astype(str)
+                .unique()
+                .tolist()
+            )
+
+            options[column] = {
+                "type": "categorical",
+                "choices": values,
+                "default": values[0] if values else ""
+            }
+
+        else:
+
+            series = pd.to_numeric(
+                df[column],
+                errors="coerce"
+            ).dropna()
+
+            options[column] = {
+                "type": "numeric",
+                "minimum": float(series.min()),
+                "maximum": float(series.max()),
+                "default": float(series.median()),
+                "integer": pd.api.types.is_integer_dtype(
+                    df[column].dtype
+                )
+            }
+
+    return options
